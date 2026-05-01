@@ -1,0 +1,51 @@
+<div style="max-width: 600px; margin: 20px auto; font-family: sans-serif; padding: 20px; border: 1px solid #ccc; border-radius: 10px; background: #fff;">
+  
+  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <button (click)="viewMode = 'teacher'" style="flex:1; padding: 10px;">Teacher Portal</button>
+    <button (click)="viewMode = 'student'" style="flex:1; padding: 10px;">Student Portal</button>
+  </div>
+
+  <!-- TEACHER VIEW -->
+  <div *ngIf="viewMode === 'teacher'">
+    <h3>Teacher: Entry Marks</h3>
+    <input [(ngModel)]="rollNo" placeholder="Roll Number" style="width:48%; margin-bottom:10px;">
+    <input [(ngModel)]="name" placeholder="Student Name" style="width:48%; margin-bottom:10px; float:right;">
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <label>OS: <input type="number" [(ngModel)]="os"></label>
+      <label>Python: <input type="number" [(ngModel)]="python"></label>
+      <label>Web User: <input type="number" [(ngModel)]="webUser"></label>
+      <label>UI/UX: <input type="number" [(ngModel)]="uiux"></label>
+      <label>Networks: <input type="number" [(ngModel)]="networks"></label>
+      <label>Attendance %: <input type="number" [(ngModel)]="attendance"></label>
+    </div>
+    
+    <button (click)="saveData()" style="width:100%; margin-top:20px; background: green; color: white; padding: 10px;">Save Student Record</button>
+  </div>
+
+  <!-- STUDENT VIEW -->
+  <div *ngIf="viewMode === 'student'">
+    <h3>Student: Grade Sheet</h3>
+    <input [(ngModel)]="searchRoll" placeholder="Enter Roll Number" style="width:70%; padding: 8px;">
+    <button (click)="findResult()" style="width:25%; padding: 8px; float:right;">Search</button>
+
+    <div *ngIf="foundStudent" style="margin-top:20px; padding: 15px; background: #f9f9f9; border: 1px solid #ddd;">
+      <h4>Student: {{foundStudent.name}} (Roll: {{foundStudent.id}})</h4>
+      
+      <table style="width:100%; border-collapse: collapse; text-align: left;">
+        <tr style="background:#eee;"><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+        <tr><td>OS</td><td>{{foundStudent.marks.os.val}}</td><td>{{foundStudent.marks.os.grade}}</td></tr>
+        <tr><td>Python</td><td>{{foundStudent.marks.py.val}}</td><td>{{foundStudent.marks.py.grade}}</td></tr>
+        <tr><td>Web User</td><td>{{foundStudent.marks.web.val}}</td><td>{{foundStudent.marks.web.grade}}</td></tr>
+        <tr><td>UI/UX</td><td>{{foundStudent.marks.ui.val}}</td><td>{{foundStudent.marks.ui.grade}}</td></tr>
+        <tr><td>Networks</td><td>{{foundStudent.marks.net.val}}</td><td>{{foundStudent.marks.net.grade}}</td></tr>
+      </table>
+
+      <div style="margin-top:15px; border-top: 1px solid #ccc; padding-top: 10px;">
+        <p><strong>Attendance:</strong> {{foundStudent.att}}%</p>
+        <p><strong>Average:</strong> {{foundStudent.avg}}%</p>
+        <h2 [style.color]="foundStudent.res === 'PASS' ? 'green' : 'red'">RESULT: {{foundStudent.res}}</h2>
+      </div>
+    </div>
+  </div>
+</div>
